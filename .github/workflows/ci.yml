@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.1'
+          cache: false
+      - run: go test -race ./...
+      - run: go vet ./...
+      - run: make build-all
+      - run: ./dist/llm-hardware-advisor-linux-amd64 --json --skip-update --cache-dir "$RUNNER_TEMP/advisor-cache" > "$RUNNER_TEMP/recommendations.json"
+      - run: python3 -c "import json,os; json.load(open(os.environ['RUNNER_TEMP']+'/recommendations.json'))"
