@@ -4,7 +4,7 @@ Inspect your machine's CPU, RAM, and GPU, then rank local language-model options
 by estimated memory fit, speed, task preference, and available runtime metadata.
 Get the same recommendations in a local browser, terminal, or JSON.
 
-[![CI](https://github.com/MRodriguez2010/llm-hardware-advisor/actions/workflows/ci.yml/badge.svg)](https://github.com/MRodriguez2010/llm-hardware-advisor/actions/workflows/ci.yml)
+[Verification workflow](https://github.com/MRodriguez2010/llm-hardware-advisor/actions/workflows/ci.yml) · [Local verification](VERIFICATION.md)
 
 ## Run
 
